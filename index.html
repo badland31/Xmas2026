@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14080c" />
+    <title>The Tinsel Incident</title>
+    <meta property="og:title" content="The Tinsel Incident" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Snow globe living room"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="fallback" class="fallback" hidden>
+      <div class="fallback-card">
+        <p class="kicker">Case file, Christmas Eve</p>
+        <h1>The Tinsel Incident</h1>
+        <p id="fallback-headline"></p>
+        <p id="fallback-body"></p>
+        <p id="fallback-from"></p>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div>
+        <p class="kicker" id="kicker">Case file, Christmas Eve</p>
+        <h1>The Tinsel Incident</h1>
+        <p class="hint">Drag to orbit · Pinch to zoom · Tap the globe to shake · Tap the cat</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-sound" class="ghost">Sound: Off</button>
+        <button type="button" id="btn-personalize" class="gold">Personalize</button>
+      </div>
+    </header>
+
+    <aside id="drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <h2>Make it theirs</h2>
+        <button type="button" id="btn-close-drawer" class="ghost">Close</button>
+      </div>
+
+      <label>
+        Who is it for?
+        <input id="input-recipient" maxlength="80" />
+      </label>
+      <label>
+        Who is it from?
+        <input id="input-sender" maxlength="80" />
+      </label>
+
+      <p class="label">Family or friends?</p>
+      <div class="chips" id="audience-chips">
+        <button type="button" data-audience="family">Family</button>
+        <button type="button" data-audience="friends">Friends</button>
+      </div>
+
+      <p class="label">Tone</p>
+      <div class="chips" id="tone-chips">
+        <button type="button" data-tone="funny">Funny</button>
+        <button type="button" data-tone="warm">Warm</button>
+        <button type="button" data-tone="chaotic">Chaotic</button>
+        <button type="button" data-tone="sincere">Sincere</button>
+      </div>
+
+      <label>
+        A short personal note
+        <textarea id="input-note" rows="3" maxlength="280"></textarea>
+      </label>
+
+      <div class="drawer-actions">
+        <button type="button" id="btn-refresh" class="ghost">New greeting</button>
+        <button type="button" id="btn-send-drawer" class="cta">Send by text</button>
+      </div>
+
+      <section id="send-panel" class="send-panel" hidden>
+        <h3>Send it like a text, because it is one.</h3>
+        <p>The whole card lives in the link. No account, no inbox, just a message they can open on their phone.</p>
+        <pre id="sms-preview"></pre>
+        <input id="share-url" readonly />
+        <div class="drawer-actions">
+          <a id="sms-link" class="cta" href="#">Open Messages</a>
+          <button type="button" id="btn-copy" class="ghost">Copy link</button>
+          <button type="button" id="btn-recipient" class="ghost">Open as recipient</button>
+        </div>
+      </section>
+    </aside>
+
+    <p id="toast" class="toast" hidden></p>
+    <p id="recipient-caption" class="recipient-caption" hidden></p>
+
+    <nav class="dock" aria-label="Card controls">
+      <button type="button" id="btn-card" class="cta">Open card</button>
+      <button type="button" id="btn-shake">Shake globe</button>
+      <button type="button" id="btn-globe">Globe</button>
+      <button type="button" id="btn-cat">Cat cam</button>
+      <button type="button" id="btn-view">Card view</button>
+      <button type="button" id="btn-flip" hidden>Flip card</button>
+      <button type="button" id="btn-orbit">Orbit</button>
+      <button type="button" id="btn-send" class="gold">Send by text</button>
+      <button type="button" id="btn-make-back" class="gold" hidden>Make one back</button>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
