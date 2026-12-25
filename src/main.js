@@ -15,6 +15,7 @@ if (!card.headline || !card.body) {
   card.headline = fresh.headline;
   card.body = fresh.body;
   card.leftCaption = fresh.leftCaption;
+  card.seed = fresh.seed;
 }
 
 let sceneApi = null;
@@ -59,17 +60,30 @@ function applyCard() {
 }
 
 function refreshGreeting() {
-  const next = writeGreeting({
+  let next = writeGreeting({
     audience: card.audience,
     tone: card.tone,
     recipient: card.recipient,
     sender: card.sender,
-    previousHeadline: card.headline,
-    previousBody: card.body,
   });
+  let guard = 0;
+  while (
+    guard < 12 &&
+    next.headline === card.headline &&
+    next.body === card.body
+  ) {
+    next = writeGreeting({
+      audience: card.audience,
+      tone: card.tone,
+      recipient: card.recipient,
+      sender: card.sender,
+    });
+    guard += 1;
+  }
   card.headline = next.headline;
   card.body = next.body;
   card.leftCaption = next.leftCaption;
+  card.seed = next.seed;
   applyCard();
   toast("A fresh greeting just landed.");
 }
