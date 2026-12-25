@@ -293,26 +293,27 @@ export function writeGreeting({
   const tn = TONES.includes(tone) ? tone : "funny";
   const headlines = HEADLINES[tn][aud];
   const bodies = BODIES[tn][aud];
-  const rng =
-    typeof seed === "number"
-      ? mulberry32(seed)
-      : mulberry32((Math.random() * 0xffffffff) >>> 0);
+  const usedSeed =
+    typeof seed === "number" ? seed >>> 0 : (Math.random() * 0xffffffff) >>> 0;
+  const rng = mulberry32(usedSeed);
 
   let headline = pick(headlines, rng);
   let body = pick(bodies, rng);
-  let guard = 0;
-  while (
-    guard < 24 &&
-    headline === previousHeadline &&
-    body === previousBody &&
-    headlines.length * bodies.length > 1
-  ) {
-    headline = pick(headlines, rng);
-    body = pick(bodies, rng);
-    guard += 1;
-  }
-  if (headline === previousHeadline && headlines.length > 1) {
-    headline = headlines[(headlines.indexOf(headline) + 1) % headlines.length];
+  if (typeof seed !== "number") {
+    let guard = 0;
+    while (
+      guard < 24 &&
+      headline === previousHeadline &&
+      body === previousBody &&
+      headlines.length * bodies.length > 1
+    ) {
+      headline = pick(headlines, rng);
+      body = pick(bodies, rng);
+      guard += 1;
+    }
+    if (headline === previousHeadline && headlines.length > 1) {
+      headline = headlines[(headlines.indexOf(headline) + 1) % headlines.length];
+    }
   }
 
   const who = recipient.trim() || (aud === "family" ? "family" : "friend");
@@ -325,6 +326,7 @@ export function writeGreeting({
     sms: pick(SMS_LINES[tn], rng)
       .replaceAll("{from}", from)
       .replaceAll("{to}", who),
+    seed: usedSeed,
     seedHint: hashSeed(`${tn}|${aud}|${headline}|${body}`),
   };
 }
@@ -346,5 +348,6 @@ export function defaultCard() {
     headline: greeting.headline,
     body: greeting.body,
     leftCaption: greeting.leftCaption,
+    seed: greeting.seed,
   };
 }
